@@ -9,7 +9,9 @@ services:
     environment:
       IISSCAN_MAX_CONCURRENT: "${IISSCAN_MAX_CONCURRENT:-2}"
     volumes:
-      - ./data:/data
+      # Named volume: Docker creates it owned by the image's scanner user,
+      # so a fresh checkout needs no mkdir/chown. Removed by `down -v`.
+      - scan-data:/data
     restart: unless-stopped
 
   # Terminal scans: docker compose run --rm cli https://target --html report.html
@@ -19,3 +21,6 @@ services:
     profiles: ["cli"]
     volumes:
       - ./reports:/reports
+
+volumes:
+  scan-data:

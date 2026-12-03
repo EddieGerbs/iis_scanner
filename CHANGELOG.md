@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1 (2026-12-03)
+
+### Changed
+- Docker Compose stores web UI scans in a named volume (`scan-data`) instead of the `./data` bind mount. On a fresh
+  checkout Docker created `./data` owned by root, the container (uid 1000) couldn't create `/data/scans`, and it kept
+  restarting. The volume takes its owner from the image, so no `mkdir`/`chown` is needed. Existing scans in `./data`
+  are not moved automatically; see the README.
+
 ## 2.0.0 (2026-12-02)
 
 Rewrite as the `iisscan` package. `python3 iis_scanner.py <url>` still works.

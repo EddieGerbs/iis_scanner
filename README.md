@@ -17,7 +17,7 @@ Only scan systems you are authorised to test.
 ### Docker (everything included)
 
 ```bash
-mkdir -p data reports                                    # bind mounts, owned by you (container runs as uid 1000)
+mkdir -p reports                                         # CLI reports (bind mount; the container runs as uid 1000)
 docker compose build
 
 # Terminal scan (reports land in ./reports)
@@ -105,7 +105,14 @@ notes are included in exports.
 
 `iis-scanner web [--host 127.0.0.1] [--port 5070] [--data DIR]` (or `docker compose up -d web`).
 
-- Scans run in the background (`IISSCAN_MAX_CONCURRENT`, default 2) and are stored as JSON in `data/scans/`.
+- Scans run in the background (`IISSCAN_MAX_CONCURRENT`, default 2) and are stored as JSON in `data/scans/` (with
+  Docker Compose: the `scan-data` named volume, kept across rebuilds and removed only by `docker compose down -v`).
+- Upgrading a Docker install from 2.0.0 (scans in `./data`): copy them into the volume once, then `./data` can go.
+
+  ```bash
+  docker compose run --rm --no-deps --user root --entrypoint sh -v ./data:/old web \
+    -c 'cp -a /old/. /data/ && chown -R 1000:1000 /data'
+  ```
 - Live progress, findings, log, manual checklist with status and notes, HTML / Markdown / JSON export.
 - No login by design: it binds to 127.0.0.1 by default. Expose it only behind an authenticating reverse proxy. It honours
   `X-Forwarded-Prefix`, so it works under a sub-path. Credentials passed as `Cookie` or `Authorization` headers are not
