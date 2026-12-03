@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    image: iis-scanner:latest
+    command: ["web", "--host", "0.0.0.0", "--port", "5070"]
+    # The UI has no login. Keep it on localhost unless a proxy protects it.
+    ports:
+      - "${IISSCAN_BIND:-127.0.0.1}:${IISSCAN_PORT:-5070}:5070"
+    environment:
+      IISSCAN_MAX_CONCURRENT: "${IISSCAN_MAX_CONCURRENT:-2}"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  # Terminal scans: docker compose run --rm cli https://target --html report.html
+  cli:
+    image: iis-scanner:latest
+    build: .
+    profiles: ["cli"]
+    volumes:
+      - ./reports:/reports

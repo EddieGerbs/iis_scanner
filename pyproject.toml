@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iis-scanner"
+dynamic = ["version"]
+description = "IIS / ASP.NET vulnerability scanner with a terminal UI and an optional web UI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "rich>=13"]
+
+[project.optional-dependencies]
+web = ["flask>=3.0", "gunicorn>=22"]
+secrets = ["badsecrets>=1.0"]
+all = ["flask>=3.0", "gunicorn>=22", "badsecrets>=1.0"]
+
+[project.scripts]
+iis-scanner = "iisscan.cli:main"
+
+[tool.setuptools]
+packages = ["iisscan", "iisscan.web"]
+
+[tool.setuptools.dynamic]
+version = {attr = "iisscan.__version__"}
+
+[tool.setuptools.package-data]
+iisscan = ["wordlists/*.txt"]
+"iisscan.web" = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

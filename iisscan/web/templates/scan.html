@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Scan {{ sid }} | IIS Scanner{% endblock %}
+{% block content %}
+<div id="scan" data-sid="{{ sid }}">
+  <section class="panel">
+    <div class="scan-head">
+      <div>
+        <a class="back" href="{{ url_for('index') }}">&larr; All scans</a>
+        <h1 id="target" class="target">Loading...</h1>
+        <div class="muted small" id="meta"></div>
+      </div>
+      <div class="head-actions">
+        <span id="status" class="badge"></span>
+        <button id="cancel-btn" class="danger" hidden>Stop scan</button>
+        <div class="exports">
+          <a id="exp-html" class="btn">HTML</a>
+          <a id="exp-md" class="btn">Markdown</a>
+          <a id="exp-json" class="btn">JSON</a>
+        </div>
+      </div>
+    </div>
+    <div class="progress" id="progress-wrap"><div class="bar" id="progress"></div></div>
+    <div class="muted small" id="current"></div>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="findings" role="tab">Findings</button>
+    <button class="tab" data-tab="manual" role="tab">Manual checks <span id="manual-count" class="pill"></span></button>
+    <button class="tab" data-tab="log" role="tab">Log</button>
+  </nav>
+
+  <section class="panel tab-panel" id="tab-findings">
+    <div class="filters">
+      <label class="check"><input type="checkbox" id="show-pass"> Show passed checks</label>
+      <label class="check"><input type="checkbox" id="show-info" checked> Show informational</label>
+    </div>
+    <div id="findings"></div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-manual" hidden>
+    <p class="muted">Checks from the HackTricks IIS guide that need a human. Items marked priority are relevant to what this scan found.
+    Status and notes are saved with the scan and included in exports.</p>
+    <div id="manual"><p class="muted">Available when the scan finishes.</p></div>
+  </section>
+
+  <section class="panel tab-panel" id="tab-log" hidden>
+    <pre id="log" class="log"></pre>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='scan.js') }}?v={{ version }}"></script>{% endblock %}

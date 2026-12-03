@@ -1,0 +1,17 @@
+# Claude files (never tracked)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Local environment and runtime data
+.env
+.venv/
+venv/
+data/
+reports/
+*.egg-info/
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/

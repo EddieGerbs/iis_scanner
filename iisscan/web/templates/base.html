@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}IIS Scanner{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ version }}">
+<link rel="icon" href="data:,">
+</head>
+<body data-base="{{ request.script_root }}">
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="logo">IIS</span> Scanner</a>
+  <span class="ver">v{{ version }}</span>
+  <span class="spacer"></span>
+  <span id="tool-status" class="tool-status"></span>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}?v={{ version }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

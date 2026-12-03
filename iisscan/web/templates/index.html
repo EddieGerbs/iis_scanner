@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h1>New scan</h1>
+  <p class="muted">Automated IIS / ASP.NET checks based on the HackTricks IIS guide. Manual follow-ups are listed on the results page.
+  Only scan systems you are authorised to test.</p>
+  <form id="scan-form" autocomplete="off">
+    <label class="field wide">
+      <span>Target URL</span>
+      <input id="url" name="url" type="url" required placeholder="https://target.example.com/" spellcheck="false">
+    </label>
+    <details class="advanced">
+      <summary>Options</summary>
+      <div class="grid">
+        <label class="field"><span>Timeout (s)</span><input name="timeout" type="number" min="1" max="120" value="10"></label>
+        <label class="field"><span>Threads</span><input name="threads" type="number" min="1" max="50" value="10"></label>
+        <label class="field"><span>Delay per request (s)</span><input name="delay" type="number" min="0" max="10" step="0.1" value="0"></label>
+        <label class="field"><span>shortscan timeout (s)</span><input name="shortscan_timeout" type="number" min="30" max="7200" value="900"></label>
+        <label class="field"><span>Proxy</span><input name="proxy" type="text" placeholder="http://127.0.0.1:8080" spellcheck="false"></label>
+        <label class="field"><span>User-Agent</span><input name="user_agent" type="text" placeholder="default browser UA" spellcheck="false"></label>
+        <label class="field"><span>Discovery wordlist</span><select name="wordlist" id="wordlist"><option value="builtin">builtin</option></select></label>
+        <label class="field"><span>Max ASPX pages for key checks</span><input name="max_pages" type="number" min="1" max="50" value="10"></label>
+      </div>
+      <label class="field wide"><span>Extra headers (one per line, e.g. Cookie: ASP.NET_SessionId=...)</span>
+        <textarea name="headers" rows="3" spellcheck="false"></textarea></label>
+      <div class="checks-row">
+        <label class="check"><input type="checkbox" name="shortscan" checked> Run shortscan (tilde name enumeration)</label>
+        <label class="check"><input type="checkbox" name="discovery" checked> Content discovery</label>
+        <label class="check"><input type="checkbox" name="verify_ssl"> Verify TLS certificates</label>
+        <label class="check"><input type="checkbox" name="intrusive"> Intrusive: PUT upload test (writes and deletes a .txt file)</label>
+      </div>
+      <fieldset class="check-select">
+        <legend>Checks <button type="button" class="link" id="toggle-checks">select none</button></legend>
+        <div id="check-list" class="check-grid"></div>
+      </fieldset>
+    </details>
+    <div class="actions">
+      <button type="submit" class="primary" id="start-btn">Start scan</button>
+      <span id="form-error" class="error" role="alert"></span>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="row-head"><h2>Scan history</h2></div>
+  <div class="table-wrap">
+    <table class="history">
+      <thead><tr><th>Target</th><th>Started</th><th>Status</th><th>Issues</th><th></th></tr></thead>
+      <tbody id="history"><tr><td colspan="5" class="muted">Loading...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='index.js') }}?v={{ version }}"></script>{% endblock %}
